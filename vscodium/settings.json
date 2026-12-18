@@ -1,0 +1,47 @@
+{
+    "claudeCode.preferredLocation": "panel",
+    "workbench.colorCustomizations": {
+        "editor.background": "#141414",
+        "editorGutter.background": "#141414"
+    },
+    "editor.tokenColorCustomizations": {
+        "comments": "#FF3B4F",
+        "keywords": "#C792EA",
+        "strings": "#A6E86C",
+        "functions": "#FFD166",
+        "variables": "#65B8FF",
+        "numbers": "#FFB86C",
+        "textMateRules": [
+            {
+                "scope": ["keyword.operator", "punctuation.separator.key-value"],
+                "settings": { "foreground": "#FF79C6" }
+            }
+        ]
+    },
+    "editor.semanticTokenColorCustomizations": {
+        "rules": {
+            "function": "#FFD166",
+            "method": "#FFD166",
+            "variable": "#65B8FF",
+            "parameter": "#65B8FF"
+        }
+    },
+    "chat.titleBar.signIn.enabled": false,
+    "workbench.browser.showInTitleBar": false,
+    "chat.titleBar.openInAgentsWindow.enabled": false,
+    "git.autofetch": true,
+    "explorer.fileNesting.patterns": {
+        "*.ts": "${capture}.js",
+        "*.js": "${capture}.js.map, ${capture}.min.js, ${capture}.d.ts",
+        "*.jsx": "${capture}.js",
+        "*.tsx": "${capture}.ts",
+        "tsconfig.json": "tsconfig.*.json",
+        "package.json": "package-lock.json, yarn.lock, pnpm-lock.yaml, bun.lockb, bun.lock",
+        "*.sqlite": "${capture}.${extname}-*",
+        "*.db": "${capture}.${extname}-*",
+        "*.sqlite3": "${capture}.${extname}-*",
+        "*.db3": "${capture}.${extname}-*",
+        "*.sdb": "${capture}.${extname}-*",
+        "*.s3db": "${capture}.${extname}-*"
+    }
+}

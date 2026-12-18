@@ -1,0 +1,10 @@
+[user]
+	name = sparshmath
+	email = 145894137+sparshmath@users.noreply.github.com
+
+[core]
+	sshCommand = ssh -i ~/.ssh/id_ed25519_personal -o IdentitiesOnly=yes
+
+[credential "https://github.com"]
+	helper =
+	helper = !gh auth git-credential
