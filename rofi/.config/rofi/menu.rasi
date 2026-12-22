@@ -1,0 +1,8 @@
+/* Compact list for the system, clipboard and shortcut menus. */
+@import "launcher.rasi"
+
+window { width: 340px; height: 0px; }
+mainbox { children: [ "side" ]; }
+listview { dynamic: true; fixed-height: false; }
+element { padding: 9px 14px; }
+element-icon { size: 26px; }

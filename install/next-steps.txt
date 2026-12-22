@@ -1,6 +1,9 @@
 
 Done. Open a new terminal to start using it.
 
+Hyprland (Fedora): on Silverblue reboot first, then pick Hyprland on the login screen.
+Monitor settings in ~/.config/hypr/hyprland.lua are specific to one laptop.
+
 Machine-specific config (untracked): ~/.zshrc.local and ~/.gitconfig.local
 
 Secrets live in the OS keyring. Export them from ~/.zshrc.local with "$(secret NAME)":

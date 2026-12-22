@@ -7,4 +7,6 @@ source install/helpers.sh
 source install/stow.sh
 source install/vscodium.sh
 source install/firefox.sh
+source install/herdr.sh
+source install/fonts.sh
 source install/syncdrive.sh

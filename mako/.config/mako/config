@@ -1,0 +1,21 @@
+font=Plus Jakarta Sans Medium 11
+background-color=#21222ce0
+text-color=#f8f8f2
+border-color=#dd2c5e66
+progress-color=over #dd2c5e40
+border-size=2
+border-radius=14
+width=360
+padding=14,18
+margin=8
+outer-margin=12
+icon-border-radius=8
+max-icon-size=48
+default-timeout=6000
+
+[urgency=critical]
+border-color=#ffb86c
+default-timeout=0
+
+[mode=do-not-disturb]
+invisible=1

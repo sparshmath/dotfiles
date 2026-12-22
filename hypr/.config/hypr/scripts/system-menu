@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+menu() {
+  printf '%s\n' "   Lock" "   Suspend" "   Log out" "   Restart" "   Shut down"
+}
+case $(menu | rofi -dmenu -i -no-show-icons -theme menu -l 5 -theme-str 'entry { placeholder: "System"; }') in
+  *Lock) loginctl lock-session ;;
+  *Suspend) systemctl suspend ;;
+  *"Log out") hyprctl dispatch 'hl.dsp.exit()' ;;
+  *Restart) systemctl reboot ;;
+  *"Shut down") systemctl poweroff ;;
+esac

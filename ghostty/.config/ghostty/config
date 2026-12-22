@@ -30,3 +30,31 @@ keybind = super+digit_6=unbind
 keybind = super+digit_7=unbind
 keybind = super+digit_8=unbind
 keybind = super+digit_9=unbind
+
+# Same on Linux, where Ghostty's new-tab key is Ctrl+Shift+t. Plain Ctrl+t is
+# not a Ghostty default, so it already reaches herdr.
+keybind = ctrl+shift+t=unbind
+
+# Ctrl+Shift+c makes a new herdr space, so it no longer copies in Ghostty.
+# Ctrl+Insert still copies.
+keybind = ctrl+shift+c=unbind
+
+# Alt+1-9 switch herdr tabs instead of Ghostty's.
+keybind = alt+1=unbind
+keybind = alt+2=unbind
+keybind = alt+3=unbind
+keybind = alt+4=unbind
+keybind = alt+5=unbind
+keybind = alt+6=unbind
+keybind = alt+7=unbind
+keybind = alt+8=unbind
+keybind = alt+9=unbind
+keybind = alt+digit_1=unbind
+keybind = alt+digit_2=unbind
+keybind = alt+digit_3=unbind
+keybind = alt+digit_4=unbind
+keybind = alt+digit_5=unbind
+keybind = alt+digit_6=unbind
+keybind = alt+digit_7=unbind
+keybind = alt+digit_8=unbind
+keybind = alt+digit_9=unbind

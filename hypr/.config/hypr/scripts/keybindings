@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# List every shortcut; type to search.
+hyprctl binds -j | jq -r '
+  def mods: . as $m | [(if $m/64%2>=1 then "SUPER" else empty end), (if $m/4%2>=1 then "CTRL" else empty end),
+    (if $m/8%2>=1 then "ALT" else empty end), (if $m%2>=1 then "SHIFT" else empty end)];
+  def keyname: if .keycode >= 10 and .keycode <= 19 then ((.keycode - 9) % 10 | tostring)
+    elif .keycode == 20 then "-" elif .keycode == 21 then "=" else .key end;
+  .[] | select(.description != "") | "\((.modmask | mods) + [keyname] | join(" + "))\t\(.description)"' |
+  awk -F'\t' '{ printf "%-34s %s\n", $1, $2 }' |
+  if [[ $1 == --print ]]; then cat; else rofi -dmenu -i -no-show-icons -theme menu -l 14 -theme-str 'window { width: 760px; } * { font: "JetBrainsMono Nerd Font 12"; } element { padding: 6px 14px; }' -theme-str 'entry { placeholder: "Search shortcuts"; }' >/dev/null; fi

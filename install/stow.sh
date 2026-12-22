@@ -4,7 +4,7 @@ packages=(btop gh ghostty git nvim zsh)
 if is_mac; then
   packages+=(aerospace)
 else
-  packages+=(bash)
+  packages+=(bash hypr mako rofi waybar)
 fi
 
 for brew in /opt/homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do

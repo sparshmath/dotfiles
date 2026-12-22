@@ -1,0 +1,12 @@
+/* Dracula */
+* {
+    bg:        #21222ce0;
+    bg-solid:  #21222c;
+    fg:        #f8f8f2;
+    fg-soft:   #c9cad6;
+    muted:     #7b86b5;
+    accent:    #dd2c5e;
+    outline:   #dd2c5e66;
+    background-color: transparent;
+    text-color:       @fg-soft;
+}

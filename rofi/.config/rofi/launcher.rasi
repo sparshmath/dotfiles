@@ -1,0 +1,74 @@
+/*
+ * App launcher: wallpaper art on the left, apps on the right.
+ * Layout adapted from HyDE's "Sideview" (rofi style_1), GPL-3.0
+ * https://github.com/HyDE-Project/HyDE
+ */
+@import "colors.rasi"
+
+window {
+    width:            820px;
+    height:           560px;
+    border:           2px;
+    border-color:     @outline;
+    border-radius:    18px;
+    background-color: @bg;
+}
+mainbox {
+    orientation: horizontal;
+    padding:     14px;
+    spacing:     14px;
+    children:    [ "art", "side" ];
+}
+art {
+    expand:           false;
+    width:            360px;
+    orientation:      vertical;
+    padding:          16px;
+    border-radius:    10px;
+    background-image: url("~/.config/rofi/wall.jpg", height);
+    children:         [ "art-space", "mode-switcher" ];
+}
+art-space { expand: true; }
+mode-switcher { expand: false; spacing: 8px; }
+button {
+    padding:          9px;
+    border-radius:    10px;
+    background-color: @bg;
+    text-color:       @fg-soft;
+    horizontal-align: 0.5;
+    cursor:           pointer;
+}
+button selected { background-color: @accent; text-color: @fg; }
+
+side { orientation: vertical; spacing: 12px; children: [ "inputbar", "message", "listview" ]; }
+inputbar {
+    padding:          13px 16px;
+    spacing:          12px;
+    border-radius:    10px;
+    background-color: #44475a66;
+    children:         [ "textbox-search-icon", "entry" ];
+}
+/* One string per line: rofi misparses two on the same line. */
+textbox-search-icon {
+    expand:         false;
+    vertical-align: 0.5;
+    str:            "";
+    font:           "JetBrainsMono Nerd Font Propo 13";
+    text-color:     @accent;
+}
+entry { placeholder: "Search"; placeholder-color: @muted; text-color: @fg; cursor: text; }
+
+listview {
+    lines:        8;
+    columns:      1;
+    spacing:      4px;
+    cycle:        true;
+    scrollbar:    false;
+    fixed-height: true;
+}
+element { padding: 6px 12px; spacing: 14px; border-radius: 10px; cursor: pointer; }
+element selected.normal, element selected.active { background-color: @accent; }
+element-icon { size: 36px; }
+element-text { vertical-align: 0.5; text-color: @fg-soft; highlight: bold; }
+element-text selected { text-color: @fg; }
+error-message { padding: 20px; background-color: @bg-solid; }

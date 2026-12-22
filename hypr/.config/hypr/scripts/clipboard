@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+choice=$(cliphist list | rofi -dmenu -i -no-show-icons -display-columns 2 -theme menu -l 10 \
+  -theme-str 'window { width: 720px; } entry { placeholder: "Clipboard history"; }') || exit 0
+[[ -n $choice ]] && cliphist decode <<<"$choice" | wl-copy

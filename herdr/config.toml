@@ -1,0 +1,15 @@
+onboarding = false
+
+[theme]
+name = "tokyo-night"
+auto_switch = false
+
+[keys]
+new_tab = ["alt+t", "prefix+c"]
+switch_tab = ["alt+1..9", "prefix+1..9"]
+close_tab = ["alt+w", "prefix+shift+x"]
+new_workspace = ["ctrl+shift+c", "prefix+shift+n"]
+switch_workspace = "alt+shift+1..9"
+
+[ui]
+prompt_new_tab_name = false

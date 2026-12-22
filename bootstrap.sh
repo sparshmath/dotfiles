@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 source install/prerequisites.sh
+source install/hyprland.sh
 source install/homebrew.sh
 ./link.sh
 
