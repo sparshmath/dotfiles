@@ -12,7 +12,6 @@ alias gandu="git reset --soft HEAD~1"
 
 # Folders
 alias dev="cd ~/dev"
-alias pdev="cd ~/pdev"
 alias notes="cd ~/Documents/Notes"
 alias books="cd ~/Books"
 alias vid="cd ~/Videos"
