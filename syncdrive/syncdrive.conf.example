@@ -1,0 +1,11 @@
+# Copy to ~/.config/syncdrive.conf and edit.
+
+# Where the backup drive is mounted, and its filesystem ID: findmnt -no UUID /mnt/backup
+MNT=/mnt/backup
+FS_UUID=00000000-0000-0000-0000-000000000000
+
+# How many snapshots to keep.
+KEEP=14
+
+# Folders to back up, relative to your home folder.
+FOLDERS=(Documents Pictures .ssh .gnupg)

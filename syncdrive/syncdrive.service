@@ -1,0 +1,8 @@
+[Unit]
+Description=Back up folders with syncdrive
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/syncdrive
+Nice=10
+IOSchedulingClass=idle

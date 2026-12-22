@@ -3,7 +3,8 @@
 	email = 145894137+sparshmath@users.noreply.github.com
 
 [core]
-	sshCommand = ssh -i ~/.ssh/id_ed25519_personal -o IdentitiesOnly=yes
+	# Use the personal key where there is one, otherwise ssh's default key.
+	sshCommand = "ssh $(test -f ~/.ssh/id_ed25519_personal && echo '-i ~/.ssh/id_ed25519_personal -o IdentitiesOnly=yes')"
 
 [credential "https://github.com"]
 	helper =

@@ -1,0 +1,11 @@
+
+Done. Open a new terminal to start using it.
+
+Machine-specific config (untracked): ~/.zshrc.local and ~/.gitconfig.local
+
+Secrets live in the OS keyring. Export them from ~/.zshrc.local with "$(secret NAME)":
+  macOS: security add-generic-password -U -a "$USER" -s NAME -w
+  Linux: secret-tool store --label=NAME service NAME
+
+Firefox: in about:profiles, make 'default' the default profile. In personal and work, allow
+google.com and github.com under Settings > Privacy & Security > History > Manage Exceptions.

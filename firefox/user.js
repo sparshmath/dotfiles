@@ -243,3 +243,6 @@ user_pref("browser.formfill.enable", true);
 /****************************************************************************
  * END: BETTERFOX                                                           *
 ****************************************************************************/
+
+// Let add-ons placed in this profile's extensions/ folder start enabled
+user_pref("extensions.autoDisableScopes", 14);
