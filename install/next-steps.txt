@@ -21,3 +21,4 @@ and the Shared folder at http://127.0.0.1:8384
 
 Backups: copy syncdrive.conf.example and syncserver.conf.example to ~/.config, without
 ".example", then enable syncdrive.timer and syncserver.timer with "systemctl --user enable --now".
+To unlock the backup drive at startup: sudo ~/.dotfiles/syncdrive/autounlock
