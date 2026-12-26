@@ -12,3 +12,12 @@ Secrets live in the OS keyring. Export them from ~/.zshrc.local with "$(secret N
 
 Firefox: in about:profiles, make 'default' the default profile. In personal and work, allow
 google.com and github.com under Settings > Privacy & Security > History > Manage Exceptions.
+
+NeoMutt: copy ~/.config/neomutt/account.example to ~/.config/neomutt.local, fill it in,
+then run ~/.config/neomutt/bin/password set
+
+Syncthing: start it with "systemctl --user enable --now syncthing", then add your devices
+and the Shared folder at http://127.0.0.1:8384
+
+Backups: copy syncdrive.conf.example and syncserver.conf.example to ~/.config, without
+".example", then enable syncdrive.timer and syncserver.timer with "systemctl --user enable --now".

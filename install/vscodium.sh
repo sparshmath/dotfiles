@@ -1,5 +1,3 @@
-# Link VSCodium's settings, including for the Flatpak version.
-
 if is_mac; then
   link vscodium/settings.json "$HOME/Library/Application Support/VSCodium/User/settings.json"
 else

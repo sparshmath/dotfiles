@@ -1,6 +1,6 @@
 # Link each package folder into $HOME with GNU Stow.
 
-packages=(btop gh ghostty git nvim zsh)
+packages=(btop gh ghostty git neomutt nvim zsh)
 if is_mac; then
   packages+=(aerospace)
 else

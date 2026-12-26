@@ -8,5 +8,10 @@ source install/stow.sh
 source install/vscodium.sh
 source install/firefox.sh
 source install/herdr.sh
+source install/newsboat.sh
 source install/fonts.sh
+source install/session.sh
 source install/syncdrive.sh
+source install/syncthing.sh
+source install/syncserver.sh
+source install/scripts.sh
