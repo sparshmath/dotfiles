@@ -1,6 +1,6 @@
-# Tells systemd a graphical session is running, which the desktop portal needs.
+# Started by hyprland.lua
 [Unit]
 Description=Hyprland session
 BindsTo=graphical-session.target
-Wants=graphical-session-pre.target
+Wants=graphical-session-pre.target oo7-daemon.service
 After=graphical-session-pre.target
