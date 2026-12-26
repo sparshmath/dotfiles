@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# pubweb [-n]: upload ~/dev/website. -n only shows the changes.
+set -euo pipefail
+source ~/.config/syncserver.conf
+rsync -rtc --delete --itemize-changes --chmod=D755,F644 "$@" \
+  --exclude=.git --exclude=_template --exclude=essay.html --exclude=/pub \
+  -e "ssh -i $KEY -o IdentitiesOnly=yes" ~/dev/website/ "$HOST:/var/www/htdocs/"

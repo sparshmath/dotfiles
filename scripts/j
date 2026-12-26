@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Open today's journal entry.
+set -euo pipefail
+
+notes="$HOME/Documents/Notes"
+today=$(date +%F)
+file="$notes/Journal/${today%%-*}/$today.txt"
+
+# One random non-blank line from line 4 onwards (lines 1-3 are the header).
+pick() {
+    tail -n +4 "$1" | grep -v '^[[:space:]]*$' | shuf -n 1
+}
+
+if [[ -e $file ]]; then
+    exec nvim "$file"
+fi
+
+quote=$(pick "$notes/Notebook/Quotes.txt")
+question=$(pick "$notes/Notebook/Questions.txt")
+
+mkdir -p "$(dirname "$file")"
+printf 'date: %s\ntags:\nquestion: %s\ndaily-quote: %s\n\n' "$today" "$question" "$quote" > "$file"
+exec nvim "$file"

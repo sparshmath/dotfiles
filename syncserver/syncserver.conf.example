@@ -1,0 +1,3 @@
+# Copy to ~/.config/syncserver.conf and edit.
+HOST=you@example.com
+KEY=/home/you/.ssh/id_ed25519

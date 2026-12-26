@@ -1,0 +1,7 @@
+[Unit]
+Description=Nightly copies between this laptop and the server
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/syncserver
+Nice=10

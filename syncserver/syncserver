@@ -1,0 +1,108 @@
+#!/usr/bin/python3 -I
+"""Nightly copy between this machine and the server.
+
+1. Mail, calendar and contacts -> ~/Archive/Server
+2. FOLDERS -> /mnt. Replaced and deleted files move to "/mnt/Old versions/Nightly/<date>".
+
+--dry-run  preview step 2
+--pull     only step 1
+--many     allow a large number of deletions
+"""
+import fcntl, os, shlex, subprocess as sp, sys, time
+E = os.environ.get
+CONF = dict(l.strip().split('=', 1) for l in open(os.path.expanduser('~/.config/syncserver.conf')) if '=' in l)
+HOST = CONF['HOST']
+SSH = ['ssh', '-i', CONF['KEY'], '-o', 'IdentitiesOnly=yes', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15',
+       '-o', 'ServerAliveInterval=15', '-o', 'ServerAliveCountMax=4']
+SRC = E('SYNC_SRC', os.path.expanduser('~'))
+DEST = E('SYNC_DEST', '/mnt')
+STATE = E('SYNC_STATE', os.path.expanduser('~/.local/share/syncserver'))
+FOLDERS = ['Archive', 'Audio', 'Books', 'Documents', 'Memories', 'Pictures', 'Todo', 'Vault', 'dev', '.config', '.dotfiles']
+SKIP = ('Archive/Server', '.config/mozilla', '.config/herdr/session-snapshots')
+BUILD = {'node_modules', '.gradle', '.venv', 'venv', '__pycache__', '.next', 'build', 'dist', 'target'}
+DRY = '--dry-run' in sys.argv
+
+def fail(msg):
+    print('syncserver:', msg, file=sys.stderr)
+    if 'SYNC_SRC' not in os.environ:
+        sp.run(['notify-send', '-u', 'critical', 'Server copy failed', msg], stderr=sp.DEVNULL)
+    sys.exit(1)
+
+def remote(cmd, data=b''):
+    return sp.run(SSH + [HOST, cmd], input=data, capture_output=True, timeout=300)
+
+def rsync(args, tries=6):
+    for t in range(tries):
+        r = sp.run(['rsync', '-a', '--partial', '--timeout=120', '-e', shlex.join(SSH)] + args, cwd=SRC, stdin=sp.DEVNULL, capture_output=True, text=True, errors='replace')
+        if r.returncode in (0, 24): return r.stdout
+        if r.returncode == 23: break
+        time.sleep(10 * (t + 1))
+    fail(f'rsync error {r.returncode}: ' + (r.stderr.strip().splitlines() or ['?'])[0][:200])
+
+def pull():
+    if remote('test -d Maildir/cur && doas test -d /var/db/radicale/collections').returncode: fail('Mail or calendar data not found on the server')
+    d = os.path.join(SRC, 'Archive/Server'); os.makedirs(d, mode=0o700, exist_ok=True)
+    rsync(['--delete', '--exclude=dovecot*', HOST + ':Maildir/', d + '/Maildir/'])
+    rsync(['--delete', '--exclude=.Radicale.cache', '--exclude=.Radicale.lock', '--rsync-path=doas rsync', HOST + ':/var/db/radicale/', d + '/radicale/'])
+    print('Mail, calendar and contacts copied to', d)
+
+def files():
+    dup = {}
+    try:
+        for l in open(STATE + '/duplicates.txt', errors='surrogateescape'):
+            p, _, q = l.rstrip('\n').partition('  (same as)  '); dup[p] = q
+    except FileNotFoundError: pass
+    def oops(e): fail(f'Cannot read {e.filename}')
+    size = lambda p: os.lstat(os.path.join(SRC, p)).st_size
+    out = set()
+    for top in FOLDERS:
+        if not os.path.isdir(os.path.join(SRC, top)): fail(f'Folder missing: {top}')
+        for r, ds, fs in os.walk(os.path.join(SRC, top), onerror=oops):
+            rel = os.path.relpath(r, SRC)
+            ds[:] = [d for d in ds if f'{rel}/{d}' not in SKIP and not (top == 'dev' and (d in BUILD or d.startswith('.tmp')))]
+            for f in fs:
+                p, a = f'{rel}/{f}', os.path.join(r, f)
+                if os.path.islink(a) or not os.path.isfile(a) or (top == 'dev' and f.startswith('.tmp')): continue
+                q = dup.get(p)
+                if q and os.path.isfile(os.path.join(SRC, q)) and size(p) == size(q): continue
+                out.add(p)
+    return out
+
+MOVE = '''
+import os,sys
+root,old=sys.argv[1:3]; n=0
+for p in sys.stdin.buffer.read().split(b"\\0"):
+    a=os.path.join(os.fsencode(root),p)
+    if p and os.path.isfile(a):
+        b=os.path.join(os.fsencode(old),p); os.makedirs(os.path.dirname(b),exist_ok=True); os.rename(a,b); n+=1
+print(n)'''
+
+def push():
+    if DEST == '/mnt' and remote("mount | grep -q ' /mnt '").returncode: fail('The server storage is locked. Log in to the server and run: m')
+    now = files(); man = STATE + '/last'; enc = lambda s: b''.join(os.fsencode(p) + b'\0' for p in sorted(s))
+    old = f'{DEST}/Old versions/Nightly/' + time.strftime('%Y-%m-%d')
+    prev = {os.fsdecode(p) for p in open(man, 'rb').read().split(b'\0') if p} if os.path.exists(man) else set()
+    gone = prev - now
+    if len(gone) > 1000 and len(gone) > len(prev) // 4 and '--many' not in sys.argv: fail(f'{len(gone)} files vanished from the laptop. If that is right, run: syncserver --many')
+    todo, sent = sorted(now), 0
+    lst = STATE + '/batch'
+    for i in range(0, len(todo), 4000):
+        open(lst, 'wb').write(enc(todo[i:i + 4000]))
+        o = rsync(['--from0', '--files-from=' + lst, '--backup', '--backup-dir=' + old, '--out-format=%n', '-s'] + (['-n'] if DRY else []) + ['./', f'{HOST}:{DEST}/'])
+        names = [x for x in o.splitlines() if not x.endswith('/')]; sent += len(names)
+        if DRY: print(*names[:20], sep='\n')
+    if DRY: print(f'Would send {sent} and set aside {len(gone)} of {len(now)} files'); return
+    n = 0
+    if gone:
+        r = remote(shlex.join(['python3', '-I', '-c', MOVE, DEST, old]), enc(gone))
+        if r.returncode: fail('Could not set aside deleted files: ' + r.stderr.decode(errors='replace')[-200:])
+        n = int(r.stdout)
+    open(man + '.new', 'wb').write(enc(now)); os.replace(man + '.new', man)
+    print(f'Sent {sent} new or changed files, set aside {n} deleted ones, {len(now)} in total')
+
+os.makedirs(STATE, exist_ok=True)
+lock = open(STATE + '/lock', 'w')
+try: fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except BlockingIOError: fail('Already running')
+if 'SYNC_SRC' not in os.environ and not DRY: pull()
+if '--pull' not in sys.argv: push()
