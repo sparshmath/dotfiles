@@ -9,3 +9,6 @@ KEEP=14
 
 # Folders to back up, relative to your home folder.
 FOLDERS=(Documents Pictures .ssh .gnupg)
+
+# What to skip.
+EXCLUDE=(node_modules/ .venv/ __pycache__/)

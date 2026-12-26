@@ -23,7 +23,7 @@ is_listed() {
 }
 
 [[ -r $config ]] || fail "No settings file at $config"
-MNT="" FS_UUID="" KEEP=14 FOLDERS=()
+MNT="" FS_UUID="" KEEP=14 FOLDERS=() EXCLUDE=()
 source "$config"
 [[ -n $MNT && -n $FS_UUID && ${#FOLDERS[@]} -gt 0 ]] || fail "$config must set MNT, FS_UUID and FOLDERS"
 snapshots=$MNT/snapshots
@@ -54,7 +54,7 @@ if [[ -d $partial ]]; then
 fi
 
 # 24: files vanished while copying
-options=(-aHAX --delete --stats --exclude='S.gpg-agent*')
+options=(-aHAX --delete --stats --exclude='S.gpg-agent*' "${EXCLUDE[@]/#/--exclude=}")
 latest=$(list_snapshots | tail -n 1)
 [[ -n $latest ]] && options+=(--link-dest="$latest")
 rsync "${options[@]}" "${sources[@]}" "$partial/"
