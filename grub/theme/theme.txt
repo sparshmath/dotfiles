@@ -1,0 +1,46 @@
+title-text: ""
+desktop-color: "#000000"
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
+terminal-font: "Inter Menu 24"
+
++ image {
+  left = 660
+  top = 330
+  width = 283
+  height = 71
+  file = "logo.png"
+}
+
++ boot_menu {
+  left = 632
+  top = 470
+  width = 660
+  height = 300
+  item_font = "Inter Menu 24"
+  item_color = "#a3a0b8"
+  selected_item_color = "#f8f8f2"
+  item_height = 60
+  item_spacing = 10
+  item_padding = 0
+  icon_width = 0
+  icon_height = 0
+  item_icon_space = 0
+  selected_item_pixmap_style = "select_*.png"
+  scrollbar = false
+}
+
++ progress_bar {
+  id = "__timeout__"
+  left = 660
+  top = 780
+  width = 200
+  height = 4
+  fg_color = "#ff79c6"
+  bg_color = "#44475a"
+  border_color = "#44475a"
+  text = ""
+}
