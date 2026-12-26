@@ -2,6 +2,7 @@
 alias l="ls -lah"
 alias ..="cd .."
 alias zshrc="nvim ~/.zshrc"
+alias news="newsboat"
 alias s0="sudo shutdown -h now"
 
 # Git

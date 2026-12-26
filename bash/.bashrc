@@ -10,16 +10,23 @@ brew=/home/linuxbrew/.linuxbrew/bin/brew
 unset brew
 [[ :$PATH: == *":$HOME/.local/bin:"* ]] || export PATH="$HOME/.local/bin:$PATH"
 
-# Everything below is for interactive shells
+command -v nvim >/dev/null && export EDITOR=nvim VISUAL=nvim
+
+# Interactive shells only
 [[ $- == *i* ]] || return 0
 
-# Switch to zsh, which avoids needing chsh. Stay in bash with NO_ZSH=1, or when started from zsh.
+# Switch to zsh, unless NO_ZSH is set
 parent=$(cat "/proc/$PPID/comm" 2>/dev/null)
 if [[ -z $NO_ZSH && -z $BASH_EXECUTION_STRING && $parent != zsh ]] && command -v zsh >/dev/null; then
   shopt -q login_shell && exec zsh --login
   exec zsh
 fi
 unset parent
+
+alias l='ls -lah'
+alias ..='cd ..'
+alias dev='cd ~/dev'
+alias news='newsboat'
 
 # Prompt
 command -v starship >/dev/null && eval "$(starship init bash)"
