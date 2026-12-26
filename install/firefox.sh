@@ -1,4 +1,4 @@
-# Link user.js into the default, personal and work Firefox profiles, creating any that are missing.
+# Link user.js and the custom shortcuts into the default, personal and work Firefox profiles, creating any that are missing.
 
 # find_profile <name> <data folder>...
 find_profile() {
@@ -28,6 +28,7 @@ link_profiles() {
 
     if [[ -n $profile ]]; then
       link firefox/user.js "$profile/user.js"
+      link firefox/customKeys.json "$profile/customKeys.json"
     else
       echo "Could not create the Firefox profile '$name', skipping" >&2
     fi
