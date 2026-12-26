@@ -1,15 +1,26 @@
 {
   "layer": "top",
+  "position": "bottom",
   "height": 32,
-  "margin-top": 8,
+  "margin-bottom": 8,
   "margin-left": 12,
   "margin-right": 12,
   "spacing": 0,
   "modules-left": ["hyprland/workspaces"],
-  "modules-center": ["clock"],
-  "modules-right": ["tray", "network", "pulseaudio", "battery"],
+  "modules-center": ["hyprland/workspaces#taskbar"],
+  "modules-right": ["tray", "network", "pulseaudio", "battery", "clock"],
   "hyprland/workspaces": { "persistent-workspaces": { "HDMI-A-1": [1, 2, 3, 4, 5] } },
-  "clock": { "format": "{:%a %d %b   %H:%M}", "tooltip-format": "<tt>{calendar}</tt>" },
+  "hyprland/workspaces#taskbar": {
+    "format": "{windows}",
+    "sort-by": "number",
+    "workspace-taskbar": {
+      "enable": true,
+      "update-active-window": true,
+      "icon-size": 26,
+      "on-click-window": "~/.config/waybar/taskbar-click.sh {address} {button}"
+    }
+  },
+  "clock": { "format": "{:%a %d %b   %H:%M}", "tooltip-format": "<tt>{calendar}</tt>", "on-click": "gtk-launch $(xdg-mime query default text/calendar)" },
   "tray": { "icon-size": 16, "spacing": 10 },
   "network": {
     "format-wifi": "{icon}  {essid}",

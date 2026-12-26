@@ -7,8 +7,7 @@ cursor-style = bar
 font-family = JetBrainsMono Nerd Font Mono
 font-size = 22
 
-# Release Cmd+t / Cmd+w / Cmd+1-9 so they reach herdr instead of driving
-# Ghostty's own tabs. herdr manages tabs; Ghostty stays a single surface.
+# Leave tabs to herdr
 keybind = super+t=unbind
 keybind = super+w=unbind
 keybind = super+n=unbind
@@ -31,15 +30,10 @@ keybind = super+digit_7=unbind
 keybind = super+digit_8=unbind
 keybind = super+digit_9=unbind
 
-# Same on Linux, where Ghostty's new-tab key is Ctrl+Shift+t. Plain Ctrl+t is
-# not a Ghostty default, so it already reaches herdr.
 keybind = ctrl+shift+t=unbind
 
-# Ctrl+Shift+c makes a new herdr space, so it no longer copies in Ghostty.
-# Ctrl+Insert still copies.
 keybind = ctrl+shift+c=unbind
 
-# Alt+1-9 switch herdr tabs instead of Ghostty's.
 keybind = alt+1=unbind
 keybind = alt+2=unbind
 keybind = alt+3=unbind

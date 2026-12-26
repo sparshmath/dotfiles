@@ -9,13 +9,12 @@
 }
 window#waybar { background: transparent; color: #f8f8f2; }
 
-#workspaces, #clock, #tray, #network, #pulseaudio, #battery {
+#workspaces, #tray, #network, #pulseaudio, #battery, #clock {
   background: rgba(33, 34, 44, 0.86);
   border: 1px solid rgba(221, 44, 94, 0.22);
   border-radius: 16px;
 }
 #workspaces { padding: 4px; }
-#clock { padding: 0 18px; font-weight: 600; }
 #tray { padding: 0 12px; }
 
 #workspaces button {
@@ -32,7 +31,25 @@ window#waybar { background: transparent; color: #f8f8f2; }
 #workspaces button.active { color: #f8f8f2; background: #dd2c5e; padding: 0 15px; }
 #workspaces button.urgent { color: #21222c; background: #ffb86c; }
 
-#network, #pulseaudio, #battery { padding: 0 13px; margin-left: 6px; }
+/* Taskbar */
+#workspaces.taskbar { background: transparent; border-color: transparent; padding: 0; }
+#workspaces.taskbar button,
+#workspaces.taskbar button.active,
+#workspaces.taskbar button.urgent,
+#workspaces.taskbar button:hover { background: transparent; padding: 0; margin: 0; border-radius: 0; transition: none; }
+#workspaces.taskbar button.taskbar-window,
+#workspaces.taskbar button.taskbar-window.active,
+#workspaces.taskbar button.taskbar-window:hover {
+  padding: 0 4px;
+  margin: 0 4px;
+  border-bottom: 2px solid transparent;
+  opacity: 0.65;
+  transition: opacity 180ms ease;
+}
+#workspaces.taskbar button.taskbar-window:hover { opacity: 1; }
+#workspaces.taskbar button.taskbar-window.active { opacity: 1; border-bottom-color: #dd2c5e; }
+
+#network, #pulseaudio, #battery, #clock { padding: 0 13px; margin-left: 6px; }
 #pulseaudio.muted, #network.disconnected { color: #7b86b5; }
 #battery.charging { color: #50fa7b; }
 #battery.warning:not(.charging) { color: #ffb86c; }
