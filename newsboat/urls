@@ -1,0 +1,32 @@
+# One feed per line: URL tags "~Display name". Newsboat keeps this order.
+# The "spacer" lines match nothing: they are the blank rows between sections.
+
+"exec:~/.newsboat/bin/daily-brief" brief "~  TODAY'S AI SUMMARY"
+
+"query:⠀:tags # \"spacer\""
+"query:  NEWSLETTERS:tags # \"newsletter\""
+"exec:xargs curl -fsSL < ~/.newsboat/james-clear.url" newsletter "~    James Clear"
+
+"query:⠀⠀⠀⠀:tags # \"spacer\""
+"query:  YOUTUBE FUN:tags # \"fun\""
+"exec:~/.newsboat/bin/yt-feed UCGwu0nbY2wSkW8N-cghnLpA" youtube fun "~    JaidenAnimations"
+"exec:~/.newsboat/bin/yt-feed UCBODyKF0JMbUd6D9Bklyzbw" youtube fun "~    Alpharad"
+"exec:~/.newsboat/bin/yt-feed UCsvn_Po0SmunchJYOWpOxMg" youtube fun "~    videogamedunkey"
+"exec:~/.newsboat/bin/yt-feed UCYzPXprvl5Y-Sf0g4vX-m6g" youtube fun "~    jacksepticeye"
+"exec:~/.newsboat/bin/yt-feed UC-lHJZR3Gqxm24_Vd_AJ5Yw" youtube fun "~    PewDiePie"
+"exec:~/.newsboat/bin/yt-feed UCavTVjugW1OejDAq0aDzdMw" youtube fun "~    KickThePJ"
+"exec:~/.newsboat/bin/yt-feed UC_NecBigmC3GrDmiF4D0y_Q" youtube fun "~    PJ The Kick"
+"exec:~/.newsboat/bin/yt-feed UCnmGIkw-KdI0W5siakKPKog" youtube fun "~    Ryan Trahan"
+"exec:~/.newsboat/bin/yt-feed UCNIuvl7V8zACPpTmmNIqP2A" youtube fun "~    OverSimplified"
+"exec:~/.newsboat/bin/yt-feed UC0VVYtw21rg2cokUystu2Dw" youtube fun "~    SmallAnt"
+"exec:~/.newsboat/bin/yt-feed UCv-GNHtqM97EaU_i7gN_Ikw" youtube fun "~    Chunkz"
+"exec:~/.newsboat/bin/yt-feed UCJ24N4O0bP7LGLBDvye7oCA" youtube fun "~    Matt D'Avella"
+"exec:~/.newsboat/bin/yt-feed UC7szm7Z-YOF_HiFSY7KtYGw" youtube fun "~    Haley Pham"
+"exec:~/.newsboat/bin/yt-feed UCUyeluBRhGPCW4rPe_UvBZQ" youtube fun "~    The PrimeTime"
+
+"query:⠀⠀⠀⠀⠀:tags # \"spacer\""
+"query:  YOUTUBE IDEAS:tags # \"ideas\""
+"exec:~/.newsboat/bin/yt-feed UCmP5H2rF-ER33a58ZD5jCig" youtube ideas "~    ToKCast (Brett Hall)"
+"exec:~/.newsboat/bin/yt-feed UCSHZKyawb77ixDdsGog4iWA" youtube ideas "~    Lex Fridman"
+"exec:~/.newsboat/bin/yt-feed UC2D2CMWXMOVWx7giW1n3LIg" youtube ideas "~    Andrew Huberman"
+"exec:~/.newsboat/bin/yt-feed UCIhJnsJ0IHlVNnYfp-gw_5Q" youtube ideas "~    Cal Newport"

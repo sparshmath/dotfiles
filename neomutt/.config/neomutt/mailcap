@@ -1,0 +1,8 @@
+text/html; w3m -I %{charset} -T text/html -cols 80 -o display_link_number=1 -dump %s; copiousoutput; nametemplate=%s.html
+text/html; ~/.config/neomutt/bin/open %s; nametemplate=%s.html
+text/calendar; cat %s; copiousoutput
+text/plain; nvim -R %s; needsterminal
+image/*; ~/.config/neomutt/bin/open %s
+audio/*; ~/.config/neomutt/bin/open %s
+video/*; ~/.config/neomutt/bin/open %s
+application/*; ~/.config/neomutt/bin/open %s

@@ -1,0 +1,67 @@
+# Account: ~/.config/neomutt.local (see account.example)
+
+# Cache
+set header_cache = "~/.cache/neomutt/headers/"
+set message_cache_dir = "~/.cache/neomutt/bodies/"
+set tmp_dir = "/tmp"
+
+# Behaviour
+set mail_check = 60
+set timeout = 15
+set imap_idle = yes
+set imap_keep_alive = 300
+set sleep_time = 0
+set beep = no
+set wait_key = no
+set confirm_append = no
+set delete = yes
+set quit = yes
+set mark_old = no
+set mbox_type = Maildir
+set mailcap_path = "~/.config/neomutt/mailcap"
+unset move
+
+# Sorting
+set use_threads = threads
+set sort = reverse-last-date-received
+set sort_aux = date-received
+set collapse_unread = no
+unset strict_threads
+
+# Reading
+set pager_index_lines = 8
+set pager_context = 3
+set pager_stop = yes
+set tilde = no
+unset markers
+unset help
+auto_view text/html text/calendar
+alternative_order text/plain text/enriched text/html
+ignore *
+unignore from to cc date subject
+unhdr_order *
+hdr_order from to cc date subject
+
+# Writing
+set editor = "nvim -c 'setlocal textwidth=72 spell' -c 'normal! }'"
+set edit_headers = yes
+set text_flowed = yes
+set include = yes
+set forward_format = "Fwd: %s"
+set forward_quote = yes
+set attribution_intro = "On %[%d %b %Y], %n wrote:"
+set reply_to = yes
+set reverse_name = yes
+set fast_reply = yes
+set send_charset = "us-ascii:utf-8"
+set abort_nosubject = ask-yes
+set abort_noattach = ask-yes
+set abort_noattach_regex = "\\<(attach|attached|attachment|attachments)\\>"
+
+# Security
+set ssl_force_tls = yes
+set certificate_file = "~/.cache/neomutt/certificates"
+
+source ~/.config/neomutt/keys
+source ~/.config/neomutt/look
+source ~/.config/neomutt.local

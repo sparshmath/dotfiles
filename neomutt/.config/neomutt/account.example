@@ -1,0 +1,15 @@
+# Copy to ~/.config/neomutt.local, then run ~/.config/neomutt/bin/password set
+set real_name = "Your Name"
+set from = "you@example.com"
+set imap_user = "you"
+set smtp_user = "you"
+set imap_pass = "`~/.config/neomutt/bin/password`"
+set smtp_pass = $imap_pass
+set folder = "imaps://example.com:993/"
+set smtp_url = "smtp://example.com:587/"
+set spool_file = "=INBOX"
+set record = "=Sent"
+set postponed = "=Drafts"
+set trash = "=Trash"
+unmailboxes *
+named-mailboxes "󰇰  inbox" =INBOX "󰑚  sent" =Sent "󰏫  drafts" =Drafts "󰀼  archive" =Archive "󰒃  spam" =Spam "󰩺  trash" =Trash

@@ -1,0 +1,74 @@
+# Layout
+set sidebar_visible = yes
+set sidebar_width = 20
+set sidebar_short_path = yes
+set sidebar_divider_char = " "
+set sidebar_format = "  %D%* %<N?%N >"
+set status_on_top = yes
+set arrow_cursor = no
+set status_chars = " *%A"
+#               tag flag del  att  reply old new  thread  read
+set flag_chars = "✓󰓎✕✕↩●●○○  "
+set date_format = "%d %b"
+set index_format = "  %zs %zt  %-6@when@  %-22.22F  %s %*  %<X?󰏢& >  "
+index-format-hook when "~d<1d" "%[%H:%M]"
+index-format-hook when "~d<1y" "%[%d %b]"
+index-format-hook when "~A"    "%[%Y]"
+set status_format = "   %D   %<u?%u unread&all read>%<F?   %F flagged>%<t?   %t tagged>%<V?   /%V>%>  %m messages   "
+set pager_format = "   %s%*  %n   %P   "
+set compose_format = "   new message%>  %a attached   "
+set attach_format = "  %<T?✓& >  %-32.32d  %-24.24m/%M %> %s   "
+
+# Threads
+set narrow_tree = yes
+set hide_thread_subject = no
+
+# Colours: Dracula
+color normal color253 default
+color error color203 default
+color message color61 default
+color prompt color141 default
+color status bold color141 color236
+color indicator bold color235 color141
+color tree color61 default
+color search color235 color215
+color markers color61 default
+color tilde color61 default
+
+# Message list
+color index color61 default "~A"
+color index color253 default "~N"
+color index_flags color212 default "~A"
+color index_flags color84 default "~N"
+color index_date color61 default "~A"
+color index_author color141 default "~N"
+color index color215 default "~F"
+color index color203 default "~D"
+color index color117 default "~T"
+
+# Sidebar
+color sidebar_background color61 default
+color sidebar_ordinary color61 default
+color sidebar_unread bold color253 default
+color sidebar_highlight color235 color141
+color sidebar_indicator bold color212 default
+color sidebar_divider color236 default
+
+# Reading
+color hdrdefault color61 default
+color header color117 default "^(From|To|Cc|Date):"
+color header bold color212 default "^Subject:"
+color attachment color61 default
+color signature color61 default
+color quoted color141 default
+color quoted1 color117 default
+color quoted2 color84 default
+color quoted3 color61 default
+color body underline color117 default "https?://[^ >\"]+"
+color body color117 default "[[:alnum:]._+-]+@[[:alnum:].-]+\\.[[:alpha:]]+"
+color bold bold color253 default
+color underline underline color253 default
+
+# Writing
+color compose header color117 default
+color compose security_none color61 default

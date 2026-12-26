@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# NeoMutt deletes its copy at once, so open our own.
+set -euo pipefail
+dir=${XDG_CACHE_HOME:-$HOME/.cache}/neomutt/opened
+mkdir -p -m 700 "$dir"
+find "$dir" -type f -mtime +1 -delete
+copy=$(mktemp -d "$dir/XXXXXX")/$(basename "$1")
+cp -- "$1" "$copy"
+if [[ $OSTYPE == darwin* ]]; then open "$copy"; else xdg-open "$copy" >/dev/null 2>&1 & fi

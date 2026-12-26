@@ -1,0 +1,61 @@
+# Behaviour
+refresh-on-startup yes
+auto-reload yes
+reload-time 30
+reload-threads 4
+download-retries 4
+download-timeout 30
+max-items 100
+prepopulate-query-feeds yes
+feed-sort-order none
+article-sort-order date-asc
+show-read-feeds yes
+confirm-exit no
+cleanup-on-quit no
+browser "xdg-open %u"
+text-width 80
+scrolloff 5
+
+# Keys
+bind-key j down
+bind-key k up
+bind-key j next articlelist
+bind-key k prev articlelist
+bind-key J next-feed articlelist
+bind-key K prev-feed articlelist
+bind-key l open
+bind-key h quit
+bind-key g home
+bind-key G end
+bind-key d pagedown
+bind-key u pageup
+bind-key a toggle-article-read
+
+# Layout
+datetime-format "%d %b"
+feedlist-format "   %t %> %?n?%U  ●& ?   "
+articlelist-format "   %?n?●& ?  %D   %?T?%-28T   &?%t  "
+feedlist-title-format "   news %> %u unread "
+articlelist-title-format "   %T %> %u unread "
+itemview-title-format "   %T "
+help-title-format "   help "
+
+# Colours: Dracula
+color background default default
+color listnormal color61 default
+color listnormal_unread color253 default
+color listfocus color235 color141 bold
+color listfocus_unread color235 color141 bold
+color title color141 color236 bold
+color info color141 color236
+color hint-key color212 color236 bold
+color hint-description color61 color236
+color article color253 default
+
+highlight feedlist "(||||)" color212 default bold
+highlight feedlist "" color84 default bold
+highlight article "^(Feed|Title|Author|Date|Link|Podcast Download URL):" color117 default bold
+highlight article "^Title:.*$" color212 default bold
+highlight article "^(India:|World:|Economy:|Big picture:)" color84 default bold
+highlight article "https?://[^ ]+" color117 default underline
+highlight article "\\[[0-9]+\\]" color215 default bold
